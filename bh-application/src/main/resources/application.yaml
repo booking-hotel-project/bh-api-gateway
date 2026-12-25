@@ -7,8 +7,146 @@ spring:
         webflux:
           routes:
             - id: bh-user-service
-              uri: http://localhost:8081
+              uri: ${USER_SERVICE_URI:http://localhost:8081}
               predicates:
                 - Path=/api/v1/user/**
+            - id: bh-inventory-rates-service
+              uri: ${INVENTORY_SERVICE_URI:http://localhost:8082}
+              predicates:
+                - Path=/api/v1/inventory/**
+            - id: bh-booking-service
+              uri: ${BOOKING_SERVICE_URI:http://localhost:8084}
+              predicates:
+                - Path=/api/v1/booking/**
+            - id: bh-payment-service
+              uri: ${PAYMENT_SERVICE_URI:http://localhost:8085}
+              predicates:
+                - Path=/api/v1/payment/**
+            - id: bh-notification-service
+              uri: ${NOTIFICATION_SERVICE_URI:http://localhost:8086}
+              predicates:
+                - Path=/api/v1/notification/**
+            - id: bh-review-service
+              uri: ${REVIEW_SERVICE_URI:http://localhost:8087}
+              predicates:
+                - Path=/api/v1/reviews/**
+            - id: bh-housekeeping-service
+              uri: ${HOUSEKEEPING_SERVICE_URI:http://localhost:8088}
+              predicates:
+                - Path=/api/v1/housekeeping/**,/api/v1/maintenance/**
+            - id: bh-user-audit
+              uri: ${USER_SERVICE_URI:http://localhost:8081}
+              predicates:
+                - Path=/api/v1/audit/user/**
+              filters:
+                - RewritePath=/api/v1/audit/user/?(?<rest>.*), /audit/$\{rest}
+            - id: bh-inventory-audit
+              uri: ${INVENTORY_SERVICE_URI:http://localhost:8082}
+              predicates:
+                - Path=/api/v1/audit/inventory/**
+              filters:
+                - RewritePath=/api/v1/audit/inventory/?(?<rest>.*), /audit/$\{rest}
+            - id: bh-booking-audit
+              uri: ${BOOKING_SERVICE_URI:http://localhost:8084}
+              predicates:
+                - Path=/api/v1/audit/booking/**
+              filters:
+                - RewritePath=/api/v1/audit/booking/?(?<rest>.*), /audit/$\{rest}
+            - id: bh-payment-audit
+              uri: ${PAYMENT_SERVICE_URI:http://localhost:8085}
+              predicates:
+                - Path=/api/v1/audit/payment/**
+              filters:
+                - RewritePath=/api/v1/audit/payment/?(?<rest>.*), /audit/$\{rest}
+            - id: bh-notification-audit
+              uri: ${NOTIFICATION_SERVICE_URI:http://localhost:8086}
+              predicates:
+                - Path=/api/v1/audit/notification/**
+              filters:
+                - RewritePath=/api/v1/audit/notification/?(?<rest>.*), /audit/$\{rest}
+            - id: bh-review-audit
+              uri: ${REVIEW_SERVICE_URI:http://localhost:8087}
+              predicates:
+                - Path=/api/v1/audit/review/**
+              filters:
+                - RewritePath=/api/v1/audit/review/?(?<rest>.*), /audit/$\{rest}
+            - id: bh-housekeeping-audit
+              uri: ${HOUSEKEEPING_SERVICE_URI:http://localhost:8088}
+              predicates:
+                - Path=/api/v1/audit/housekeeping/**
+              filters:
+                - RewritePath=/api/v1/audit/housekeeping/?(?<rest>.*), /audit/$\{rest}
+            - id: bh-user-openapi
+              uri: ${USER_SERVICE_URI:http://localhost:8081}
+              predicates:
+                - Path=/openapi/user
+              filters:
+                - SetPath=/v3/api-docs
+            - id: bh-inventory-openapi
+              uri: ${INVENTORY_SERVICE_URI:http://localhost:8082}
+              predicates:
+                - Path=/openapi/inventory
+              filters:
+                - SetPath=/v3/api-docs
+            - id: bh-booking-openapi
+              uri: ${BOOKING_SERVICE_URI:http://localhost:8084}
+              predicates:
+                - Path=/openapi/booking
+              filters:
+                - SetPath=/v3/api-docs
+            - id: bh-payment-openapi
+              uri: ${PAYMENT_SERVICE_URI:http://localhost:8085}
+              predicates:
+                - Path=/openapi/payment
+              filters:
+                - SetPath=/v3/api-docs
+            - id: bh-notification-openapi
+              uri: ${NOTIFICATION_SERVICE_URI:http://localhost:8086}
+              predicates:
+                - Path=/openapi/notification
+              filters:
+                - SetPath=/v3/api-docs
+            - id: bh-review-openapi
+              uri: ${REVIEW_SERVICE_URI:http://localhost:8087}
+              predicates:
+                - Path=/openapi/review
+              filters:
+                - SetPath=/v3/api-docs
+            - id: bh-housekeeping-openapi
+              uri: ${HOUSEKEEPING_SERVICE_URI:http://localhost:8088}
+              predicates:
+                - Path=/openapi/housekeeping
+              filters:
+                - SetPath=/v3/api-docs
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    operations-sorter: method
+    tags-sorter: alpha
+    urls-primary-name: Inventory & Rates
+    urls:
+      - name: Inventory & Rates
+        url: /openapi/inventory
+      - name: Booking
+        url: /openapi/booking
+      - name: Payment
+        url: /openapi/payment
+      - name: Notification
+        url: /openapi/notification
+      - name: Reviews
+        url: /openapi/review
+      - name: Housekeeping & Maintenance
+        url: /openapi/housekeeping
+      - name: User
+        url: /openapi/user
+
 server:
   port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-0123456789abcdef}
